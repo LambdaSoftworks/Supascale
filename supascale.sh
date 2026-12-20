@@ -268,15 +268,17 @@ list_projects() {
 # Function to generate a random password (alphanumeric, 40 chars)
 generate_password() {
   # Use /dev/urandom, filter for alphanumeric, take first 40 chars
-  tr -dc 'a-zA-Z0-9' < /dev/urandom | head -c 40
+  # using the C locale for corss-platform compatibility.
+  LC_ALL=C tr -dc 'a-zA-Z0-9' < /dev/urandom | head -c 40
 }
 
 # Function to generate a random encryption key (alphanumeric, 32 chars for AES-256)
 # Fix related to Github issue 5 (https://github.com/LambdaSoftworks/Supascale/issues/5)
 generate_encryption_key() {
   # Use /dev/urandom, filter for alphanumeric, take first 32 chars
+  # using the C locale for corss-platform compatibility.
   # Required for AES-256-GCM encryption (256 bits = 32 bytes)
-  tr -dc 'a-zA-Z0-9' < /dev/urandom | head -c 32
+  LC_ALL=C tr -dc 'a-zA-Z0-9' < /dev/urandom | head -c 32
 }
 
 # Function to generate JWT token using the JWT_SECRET
